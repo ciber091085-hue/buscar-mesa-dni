@@ -1,0 +1,5208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar DNI</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+label, input { display: block; margin: 10px 0; }
+#resultado { margin-top: 20px; padding: 10px; border: 1px solid #ccc; color: #333; }
+.invalido { color: red; }
+</style>
+</head>
+<body>
+
+<h2>Buscar datos por DNI</h2>
+
+<label for="dni">Ingrese DNI:</label>
+<input type="text" id="dni" placeholder="Ej: 90795930" />
+
+<div id="resultado"></div>
+
+<script>
+// Aquí pones tu array de JSON directamente
+const personas = [
+  {
+    "DNI": 90795930,
+    "Apellidos y Nombres": "ALEGRE PAJUELO, ZINETH NAIARA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90880457,
+    "Apellidos y Nombres": "ARTEAGA MILLA, DIANA LIZ",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90886678,
+    "Apellidos y Nombres": "ATILANO PAJUELO, EMELY XIOMARA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90888481,
+    "Apellidos y Nombres": "BORJA DURAND, BRISSEIDA BRIANA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90747304,
+    "Apellidos y Nombres": "CONSUELO PEREZ, KAILER GAEL",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90924827,
+    "Apellidos y Nombres": "FRUCTUOSO BLANQUILLO, JULIETTE KAMILA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91015755,
+    "Apellidos y Nombres": "HERRERA MILLA, YARUMI ARELY",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90913042,
+    "Apellidos y Nombres": "IBA�EZ MENDOZA, MIA KALEESI",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90712858,
+    "Apellidos y Nombres": "LABORIO VALERIO, VER�NICA FLOR",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90884682,
+    "Apellidos y Nombres": "LIMA SANDONAS, LIAM ANDR�",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90868429,
+    "Apellidos y Nombres": "LOPEZ RIVERA, ANTONELLA JAZMIN",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91105762,
+    "Apellidos y Nombres": "LUNA CARRASCO, SHESIA MARIANA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91216711,
+    "Apellidos y Nombres": "MENDOZA PAREDES, BASTI�N JADIET",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91088093,
+    "Apellidos y Nombres": "MILLA CIRIACO, JHIAN ALEXANDER",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90998447,
+    "Apellidos y Nombres": "MILLA PEREZ, MARIANA DAYAMILET",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90963888,
+    "Apellidos y Nombres": "MIRANDA BARAHONA, KAELY YELIZ",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91040984,
+    "Apellidos y Nombres": "MORALES INUACARI, KENDRA SOF�A",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91032189,
+    "Apellidos y Nombres": "ORTIZ VASQUEZ, NORKIS SAMARA YOHANNY",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91196265,
+    "Apellidos y Nombres": "PE�A REYES, LUIS ENRRIQUE",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90847832,
+    "Apellidos y Nombres": "PRAVIA REYNA, ANDERSON JHAIR",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91170734,
+    "Apellidos y Nombres": "SAEZ BUSTOS, MARKO THIAGO",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 22050794700048,
+    "Apellidos y Nombres": "SEIJAS ARJONA, THIAGO MATEO",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 81740681,
+    "Apellidos y Nombres": "SENA RIQUEROS, DYLAN MIKHAIL",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91192220,
+    "Apellidos y Nombres": "TARAZONA RIVERA, ALESSIA VALESKA",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90940569,
+    "Apellidos y Nombres": "VILLARAN CAJUSOL, XAVIER ANTUAN",
+    "Grado": "PRIMERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90992675,
+    "Apellidos y Nombres": "ALTAMIRANO ABAD, GAEL ANDR�",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90848150,
+    "Apellidos y Nombres": "ARROYO CHINCHA, ALESSIA YANELLY",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90892990,
+    "Apellidos y Nombres": "ARRUSTICO RAMIREZ, BRIANA KAROLINA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91053743,
+    "Apellidos y Nombres": "BENANCIO MARQUEZ, JHEIMY ESTRELLA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90996029,
+    "Apellidos y Nombres": "BLANQUILLO CURIBANCO, OSTYN GAEL",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90836653,
+    "Apellidos y Nombres": "CANUTO PARDO, JHUL ALEXANDER",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91029915,
+    "Apellidos y Nombres": "CASHPA GUERRERO, SHUJEY SAYURI",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91118394,
+    "Apellidos y Nombres": "CHAUCA ESPINOZA, JAYDEN PABLO",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91118402,
+    "Apellidos y Nombres": "CHAUCA ESPINOZA, JAYLEN JES�S",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90750970,
+    "Apellidos y Nombres": "CORAQUILLO RAMOS, ZO� DALESKA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90900185,
+    "Apellidos y Nombres": "CORPUS RAMOS, DOMINIC SNAYDER",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91226479,
+    "Apellidos y Nombres": "CUEVA VILCARINO, FABIANA JAZIEL",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90953791,
+    "Apellidos y Nombres": "ESCOBAR ANGELES, ISMAEL ADRIANO",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91122979,
+    "Apellidos y Nombres": "FELIPE CALERO, IKER CAVANI",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90800931,
+    "Apellidos y Nombres": "FELIX ALEGRE, TAESUHK DYLAN",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91227903,
+    "Apellidos y Nombres": "FLORES LOPEZ, DANNA ABIGAIL",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91073343,
+    "Apellidos y Nombres": "HUAMAN LLANTO, ISAEL JUAN",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91049910,
+    "Apellidos y Nombres": "JARAMILLO MELGAREJO, ESTRELLA ITZAYANA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91057063,
+    "Apellidos y Nombres": "MURILLO CABANILLAS, KIARA ALESSANDRA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90936259,
+    "Apellidos y Nombres": "RAMIREZ HUAMAN, DANNA ALEXA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91249263,
+    "Apellidos y Nombres": "RAMOS AGUIRRE, MARIANA LIZBET",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90967856,
+    "Apellidos y Nombres": "REYES LLANTO, IVAN LEONARDO",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 25036112100010,
+    "Apellidos y Nombres": "RIVAS CAGUANA, DAVIELIS ANDREA",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90809963,
+    "Apellidos y Nombres": "RODRIGUEZ VEGA, MIA ABIGAIL",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 90727633,
+    "Apellidos y Nombres": "ROSALES CURA, MICKEAS DEL PIERO",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91123506,
+    "Apellidos y Nombres": "TAMARIZ RAMOS, NARYEL KENIA SHANTALL",
+    "Grado": "PRIMERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 91094800,
+    "Apellidos y Nombres": "AGUILAR RODRIGUEZ, DARA CAMILA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91007082,
+    "Apellidos y Nombres": "ALEGRE ALVA, DAYRA SAIDA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91030222,
+    "Apellidos y Nombres": "CACHIQUE AREVALO, AITANA YATZIL",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90787566,
+    "Apellidos y Nombres": "CIRIACO RAMOS, NAYRA ARLET",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90963179,
+    "Apellidos y Nombres": "CRUZ VILLANUEVA, XIOMARA DALESKA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90782263,
+    "Apellidos y Nombres": "DOMINGUEZ MENDEZ, JORDI ALEXANDER",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90797548,
+    "Apellidos y Nombres": "ESCAMILO VALDEZ, ISRAEL UNIVERSO",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91004233,
+    "Apellidos y Nombres": "HUAMAN HUACHO, MARIA FERNANDA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91064231,
+    "Apellidos y Nombres": "LABORIO REDUCIENDO, GARETH NILTON",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90879692,
+    "Apellidos y Nombres": "LABORIO ROSALES, IKER KEUSHO",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91257213,
+    "Apellidos y Nombres": "LLANTO MORI, CESAR JAVIER",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90937478,
+    "Apellidos y Nombres": "LUNAREJO FLORES, CAMILA ANDREA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90895823,
+    "Apellidos y Nombres": "MANCO ROSALES, LUCAS ANDRES",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90723140,
+    "Apellidos y Nombres": "MEJIA SEGURA, JAYUNSO JOSHUA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91090000,
+    "Apellidos y Nombres": "MILLA RAMOS, YADIRA EVANYELI",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90988624,
+    "Apellidos y Nombres": "NOVOA LLERENA, JESIEL ADRI�N",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91075358,
+    "Apellidos y Nombres": "PALMA MILLA, ESTHEFANY ANYELIN",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91037536,
+    "Apellidos y Nombres": "PANAIFO AGUILAR, GABRIEL SMITH",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90836995,
+    "Apellidos y Nombres": "RODRIGUEZ ABAD, ANGELO RAFAEL",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91182869,
+    "Apellidos y Nombres": "RODRIGUEZ RIVERA, JEREMY JAIR",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90825664,
+    "Apellidos y Nombres": "ROJAS HERRERA, HAZARD ERIKSEN",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90799919,
+    "Apellidos y Nombres": "ROSALES LLAMA, JARITH MIRELLA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91206836,
+    "Apellidos y Nombres": "ROSAS ROQUE, YADAHLY YARETZI",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90992067,
+    "Apellidos y Nombres": "RUIZ OBREGON, ISRAEL SANTIAGO",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91198537,
+    "Apellidos y Nombres": "YARLEQUE FLORES, CHLOE NAIARA",
+    "Grado": "PRIMERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91139846,
+    "Apellidos y Nombres": "ALCALDE AQUINO, EMILY SOF�A",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91163746,
+    "Apellidos y Nombres": "ARROSTICO HERRERA, THAISA EIMI",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90820567,
+    "Apellidos y Nombres": "ARROSTICO MU�OZ, M�A KHALESSI",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90857741,
+    "Apellidos y Nombres": "COCHACHIN MURILLO, VARUN AARON ANDREU",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91178070,
+    "Apellidos y Nombres": "DE LA CRUZ MU�OZ, NICOLAS JAHIR",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91056398,
+    "Apellidos y Nombres": "LEON CORPUS, JORDAN ISA�",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91108857,
+    "Apellidos y Nombres": "MARINO CHAUCA, MARIANA SHANTAL",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91022869,
+    "Apellidos y Nombres": "MENDEZ VASQUEZ, LEONEL MATEO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90910742,
+    "Apellidos y Nombres": "MENDOZA OBREGON, ALESSIA DINA SHANTAL",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91223670,
+    "Apellidos y Nombres": "MONTA�EZ OCA�A, CRISTHOFER ALEXANDER",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91103326,
+    "Apellidos y Nombres": "MU�OZ CORTEZ, ADRIANO EST�FANO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90778041,
+    "Apellidos y Nombres": "NOVOA GRANADOS, LUIS ENRIQUE",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91083518,
+    "Apellidos y Nombres": "OCHOA VALVERDE, LUCIA ISABELLA",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91231214,
+    "Apellidos y Nombres": "PALOMINO HOLGADO, DAFNE LUCERO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90927004,
+    "Apellidos y Nombres": "RAMOS SERNAQUE, CIELO VALENTINA",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90836809,
+    "Apellidos y Nombres": "REGALADO RODRIGUEZ, CELINDA KORAL�",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 22050794700038,
+    "Apellidos y Nombres": "SEIJAS TOVAR, KENDRA SOFIA",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91085786,
+    "Apellidos y Nombres": "TABOADA SAAVEDRA, OMARION TESZEO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90736190,
+    "Apellidos y Nombres": "TOLENTINO ROSAS, JULIANA ADELAIDA",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 91141065,
+    "Apellidos y Nombres": "TREVES ABAD, ANTONIO NICOL�S",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90895016,
+    "Apellidos y Nombres": "UBALDO TORRES, ALEXIS DANILO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90834282,
+    "Apellidos y Nombres": "VILLON QUIJANDRIA, PALOMA DEL ROSARIO",
+    "Grado": "PRIMERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 90332544,
+    "Apellidos y Nombres": "ADRIAN ROSAS, MAXIMILIANO",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90641322,
+    "Apellidos y Nombres": "ALEGRE FRUCTUOSO, GAIL ESTEFANO",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90507662,
+    "Apellidos y Nombres": "ANGELES HERRERA, MARICARLY YAMIL�",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90456310,
+    "Apellidos y Nombres": "ASTURAYMI VALDEZ, MIJAEL WILDER",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90198353,
+    "Apellidos y Nombres": "BOTELLO RIVERA, EMILY NICOL",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90292387,
+    "Apellidos y Nombres": "CABADA LABORIO, ZOE KHALEESY",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90238596,
+    "Apellidos y Nombres": "CASHPA AYALA, JOSE ANTONIO",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90229724,
+    "Apellidos y Nombres": "CHAUCA ZAMBRANO, YOSELIN ARIEL CRISTEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90425184,
+    "Apellidos y Nombres": "CHINCHAY ABAD, EULER DAEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90690506,
+    "Apellidos y Nombres": "CRUZ MENDOZA, DENIZ ANTONIO",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90419201,
+    "Apellidos y Nombres": "DOMINGUEZ REYES, CELSO GAEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90349765,
+    "Apellidos y Nombres": "ESTEBAN BUSTAMANTE, IKE BENJAM�N",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90434356,
+    "Apellidos y Nombres": "FLORES AREVALO, ITZEL MARIANA",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90347926,
+    "Apellidos y Nombres": "LAVERIANO FLORES, TAH�ZA DANNAE",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90724666,
+    "Apellidos y Nombres": "MATEO COLLANTES, YULEYSI NATALY",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90595168,
+    "Apellidos y Nombres": "MILLA FLORES, FLAVIO SMITH",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90249560,
+    "Apellidos y Nombres": "MORALES CUMPALLI, SOFIA ELIAN",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90531693,
+    "Apellidos y Nombres": "MORALES HERRERA, ARLETT MILAGROS",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90528391,
+    "Apellidos y Nombres": "MORE PRINCIPE, JEYKO JHOAN",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90664357,
+    "Apellidos y Nombres": "NU�EZ SATALAYA, RUTH SAMARA",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90486478,
+    "Apellidos y Nombres": "REDUCIENDO MORALES, LIAN ANTHONY",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90641838,
+    "Apellidos y Nombres": "RELUZ QUISPE, MARIO SEBASTIAN",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90393086,
+    "Apellidos y Nombres": "REYES RIVAS, LUCAS ALEXANDER",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90536433,
+    "Apellidos y Nombres": "ROBLES PALMA, MIA VALENTINA",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90505216,
+    "Apellidos y Nombres": "SALAS CHINCHA, ANTONELLA YLENIA",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90158613,
+    "Apellidos y Nombres": "SILVA GUARNIZ, ALEXA THAIS",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90500227,
+    "Apellidos y Nombres": "URIOL LLAMA, ANDSEL MAR�A",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90600366,
+    "Apellidos y Nombres": "VIDAL RODRIGUEZ, ARIANNA SHANTALL",
+    "Grado": "SEGUNDO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90646758,
+    "Apellidos y Nombres": "ABAD LEON, MIA ANTONELA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90668276,
+    "Apellidos y Nombres": "ACOSTA LOPEZ, JOSE FABIANNO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90470748,
+    "Apellidos y Nombres": "ALVAREZ AYALA, BRIANA THAISA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90311939,
+    "Apellidos y Nombres": "ALVAREZ COMESA�A, AAR�N ZAID",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90320681,
+    "Apellidos y Nombres": "ANGELES SAEZ, DYLAN PAOLO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90479620,
+    "Apellidos y Nombres": "APOLONI JARA, FLAVIA MADELEY",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90347735,
+    "Apellidos y Nombres": "ARTEAGA HERRERA, YONEL JOSEP",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90703838,
+    "Apellidos y Nombres": "BUSTOS ROSAS, AMMY TATIANA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90391931,
+    "Apellidos y Nombres": "CALDAS RELUZ, MARIA DE LA ASUNCION",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90285759,
+    "Apellidos y Nombres": "CALERO ACENCIO, EMYLYN SOFIA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90284638,
+    "Apellidos y Nombres": "CARBAJAL CORDOVA, EMILIO ALEJANDRO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90442681,
+    "Apellidos y Nombres": "CASHPA CASAS, GAEL NICOLAS",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90638538,
+    "Apellidos y Nombres": "DUE�AS HERRERA, BENJAMIN ESTEFANO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 79866046,
+    "Apellidos y Nombres": "FERNANDEZ FERNANDEZ, LIAN EDUARDO MARIEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90416573,
+    "Apellidos y Nombres": "JIMENEZ ESCALANTE, BRITTANY NICKOL",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90415162,
+    "Apellidos y Nombres": "LOPEZ ANGELES, FLAVIA ANTONELLA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90637181,
+    "Apellidos y Nombres": "MACHCO MINAYA, ANGIE DAYANA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90704430,
+    "Apellidos y Nombres": "MARIN CHAUCA, FRANKS GAEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90694315,
+    "Apellidos y Nombres": "NU�EZ ROSAS, EVELIN MELISSA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90662829,
+    "Apellidos y Nombres": "OLIVERA ALVAREZ, REN� ROBERTO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90214852,
+    "Apellidos y Nombres": "OLIVERA MORENO, JUAN DE DIOS AUST�N",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90578812,
+    "Apellidos y Nombres": "PUMARICRA TAMARIZ, ALESSANDRA GISELL",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90454970,
+    "Apellidos y Nombres": "RAMOS ABAD, FRANSHESCO STEFANO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90363500,
+    "Apellidos y Nombres": "RANGEL HUALLPA, ELY GAEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90540998,
+    "Apellidos y Nombres": "SANDONAS GUERRERO, YORDY PAOLO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90689506,
+    "Apellidos y Nombres": "TABOADA SALAS, CATALEYA SOFIA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90677234,
+    "Apellidos y Nombres": "TINTA DUE�AS, RYAN MAURINHO",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90241223,
+    "Apellidos y Nombres": "VEGA DAVILA, LUISA ALMENDRA",
+    "Grado": "SEGUNDO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 90641145,
+    "Apellidos y Nombres": "ALEGRE ROBLES, CRISS AITANA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90270490,
+    "Apellidos y Nombres": "ALTAMIRANO CORDOVA, LUCAS CALEB",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90285397,
+    "Apellidos y Nombres": "ARRUSTICO CHAVARRI, MATHIAS VALENTINO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90228097,
+    "Apellidos y Nombres": "AVALOS CORREA, ROBERTO CARLOS",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90155176,
+    "Apellidos y Nombres": "BARAHONA NU�EZ, AXEL LENIN",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90470715,
+    "Apellidos y Nombres": "BARAHONA RAMOS, THIAGO RONALDINHO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90440785,
+    "Apellidos y Nombres": "BENANCIO VILLANUEVA, BRISSA DARLEEN",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90440197,
+    "Apellidos y Nombres": "BOTELLO HERRERA, ZULEMA HAYLEN",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90676266,
+    "Apellidos y Nombres": "CABRERA CRISPIN, SIDNEY YAMILETH",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90263566,
+    "Apellidos y Nombres": "CARRASCO FUENTES, YAKORY BRIGHIT",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90354941,
+    "Apellidos y Nombres": "CHAVEZ CARRASCO, ELIF VALERIA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90527505,
+    "Apellidos y Nombres": "CUTAMANCA LLAMA, MARIA ESTHER",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90522719,
+    "Apellidos y Nombres": "DIAZ TEMPLE, PATRICIA DANIELA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90285446,
+    "Apellidos y Nombres": "HOROPESA MINCHAN, ROSA KATALINA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90155084,
+    "Apellidos y Nombres": "JARAMILLO BUSTOS, BRIANNA CRISTINA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90398477,
+    "Apellidos y Nombres": "JARAMILLO CABADA, CRISTIAN ADRIANO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90361363,
+    "Apellidos y Nombres": "LOPEZ GUERRERO, AUSTIN JAREK",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90520681,
+    "Apellidos y Nombres": "LOPEZ ROJAS, MARELY SAIRA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 23047580600360,
+    "Apellidos y Nombres": "MARQUINA PAREDES, DAYRON PA�L",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90483006,
+    "Apellidos y Nombres": "MILLA AYALA, GRISEL ELENA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90483853,
+    "Apellidos y Nombres": "MILLA MELENDEZ, JHUNIOR JAIME",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90591850,
+    "Apellidos y Nombres": "NU�EZ ROSALES, JULIO VALENTINO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90656928,
+    "Apellidos y Nombres": "PALACIOS MARTINEZ, BRAYAN MAURICIO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90307445,
+    "Apellidos y Nombres": "PALMA ACENCIO, ROMINA JULIETA",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90356373,
+    "Apellidos y Nombres": "PAREDES PAREDES, ZAHIR DALESSANDRO",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90305912,
+    "Apellidos y Nombres": "PEREZ CANCHANO, LIAN OZIEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90599122,
+    "Apellidos y Nombres": "RODRIGUEZ CANCHANO, THAISA ANABELY",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90360278,
+    "Apellidos y Nombres": "ROSAS ROQUE, MITCHEL ALEJANDRO DAVID",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90363347,
+    "Apellidos y Nombres": "SARRIN SEVILLANO, JESHUA GADIEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90341188,
+    "Apellidos y Nombres": "ABAD PAJUELO, EL� JOSUE",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90264473,
+    "Apellidos y Nombres": "ALVA URQUIAGA, MARIANA ALEJANDRA",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90427143,
+    "Apellidos y Nombres": "ALVARADO DE LA CRUZ, MARIA ISABEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 79960544,
+    "Apellidos y Nombres": "BRONCANO GUZMAN, MIRKO LIONEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90407163,
+    "Apellidos y Nombres": "CABELLO GONZALES, L�A YOENGRY",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90220607,
+    "Apellidos y Nombres": "CHACHAS RAMOS, ANABEL BETHZABE",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90224425,
+    "Apellidos y Nombres": "CHAUCA ROBLES, LEONEL GAEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90226521,
+    "Apellidos y Nombres": "DURAND OCAS, GEZER JOS�AS",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90400069,
+    "Apellidos y Nombres": "FLORES ALVAREZ, ALEXANDER JHONATAN",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90230460,
+    "Apellidos y Nombres": "FLORES MARQUEZ, ANTONY JOSE",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90435275,
+    "Apellidos y Nombres": "GRANADOS LIMAS, KIARA VALENTINA",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90411043,
+    "Apellidos y Nombres": "GUERRERO GO�I, CRISTINA SARAI",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90232335,
+    "Apellidos y Nombres": "GUERRERO LEON, CARLOS DANIEL",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90258354,
+    "Apellidos y Nombres": "GUZMAN LORENZO, CIELO KAORY",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90827009,
+    "Apellidos y Nombres": "HERRERA MIRANDA, GIA ANALIA DEL ROSARIO",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90636030,
+    "Apellidos y Nombres": "HUERTA PASION, ALESSANDRO DAVID",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 25036112100030,
+    "Apellidos y Nombres": "LAYA HERRERA, OMAR ANTONIO",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90472167,
+    "Apellidos y Nombres": "LLANTO RAMOS, PIERRE EMERICK",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90591502,
+    "Apellidos y Nombres": "LOPEZ CHAUCA, PEDRO PABLO",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90418804,
+    "Apellidos y Nombres": "QUISPE LIMAS, MILAGROS ANGELA VALENTINA",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90601838,
+    "Apellidos y Nombres": "REYES BENANCIO, JEREMY JHONATAN",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90444193,
+    "Apellidos y Nombres": "RODRIGUEZ CORAQUILLO, LUZ ELIANA",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90626836,
+    "Apellidos y Nombres": "RODRIGUEZ QUIROZ, RAFAEL RONALDO",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90590395,
+    "Apellidos y Nombres": "SAENZ BARAHONA, VALENTINA G�NESIS",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90659822,
+    "Apellidos y Nombres": "SOTO ACENCIO, CRISTINA NICOL",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90337976,
+    "Apellidos y Nombres": "VASQUEZ MENDOZA, LUIS ALONSO",
+    "Grado": "SEGUNDO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 90016175,
+    "Apellidos y Nombres": "ALVARADO BLANQUILLO, YESVEL SELIM",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79911644,
+    "Apellidos y Nombres": "ANGELES DIAZ, TIANA KAORI",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79645383,
+    "Apellidos y Nombres": "ARRUSTICO CARRASCO, OSCAR ANDRES DE ALESSANDRO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90119868,
+    "Apellidos y Nombres": "ARTEAGA RIVERA, BENJAMIN",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90107629,
+    "Apellidos y Nombres": "BARBA MILLA, ARELY JHOELY",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79953252,
+    "Apellidos y Nombres": "BENANCIO ALEGRE, GHIA KALESSI",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79802999,
+    "Apellidos y Nombres": "CARRILLO JULCA, JOS� JUAN",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79683142,
+    "Apellidos y Nombres": "CASTILLO GUERRERO, MAGOBET LIONEL",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79767313,
+    "Apellidos y Nombres": "CHACHAS GARCIA, YAMILETH NICOLE",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79715090,
+    "Apellidos y Nombres": "CHAUCA INFANTE, NAYELI FERNANDA",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90030550,
+    "Apellidos y Nombres": "COCHACHIN MURILLO, CORINA CAMILA",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79417615,
+    "Apellidos y Nombres": "DIESTRA LABORIO, LIONEL ANTONIO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90037688,
+    "Apellidos y Nombres": "ESCALANTE FLORES, ADRIANO SEBASTIAN",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90048194,
+    "Apellidos y Nombres": "ESPINOZA VALDES, THIAGO GERRARD ADRIEL",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90052935,
+    "Apellidos y Nombres": "FRUCTUOSO CHAUCA, ITALO BRAYAN",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79815416,
+    "Apellidos y Nombres": "GARCIA GOMEZ, AVRIL ISAMAR VICTORIA",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79717452,
+    "Apellidos y Nombres": "LLAMA ABAD, LI�M JHOSSEPE",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79763999,
+    "Apellidos y Nombres": "LLAMA SOLANO, ARIANA BRIGIT",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79628572,
+    "Apellidos y Nombres": "LLENQUE ESCALANTE, JOHAN ALEXIS",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79942675,
+    "Apellidos y Nombres": "LUIS PINEDO, THIAGO ALEJANDRO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79629830,
+    "Apellidos y Nombres": "PENADILLO GUERRERO, THIAGO SEBASTIAN MARIO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 20050794700018,
+    "Apellidos y Nombres": "PEREZ CORDOVA, RONNIELYS JOSEFINA",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79567787,
+    "Apellidos y Nombres": "POLO LLAMA, ABNER CALEB",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79143621,
+    "Apellidos y Nombres": "RODRIGUEZ CORAQUILLO, LYAM FABRICIO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79630852,
+    "Apellidos y Nombres": "RODRIGUEZ MURGA, MATIAS JARED ALONSO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79969172,
+    "Apellidos y Nombres": "ROMERO CHAVEZ, HECTOR EITAN",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90258681,
+    "Apellidos y Nombres": "ROSALES SAEZ, EMERSON GERARDO",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79692191,
+    "Apellidos y Nombres": "SOTELO SANCHEZ, ALONDRA GISELLE",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79955832,
+    "Apellidos y Nombres": "UBALDO CHAVEZ, SEGUNDO MIGUEL",
+    "Grado": "TERCERO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79614924,
+    "Apellidos y Nombres": "ALEGRE ALVA, XIOMARA ELITA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79876417,
+    "Apellidos y Nombres": "ALVA LAUYA, STEFANO MIGUEL",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79145531,
+    "Apellidos y Nombres": "BRICE�O ALVAREZ, RUZBEL CESAR",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79729154,
+    "Apellidos y Nombres": "CABELLO CANARIO, AMARU SAMIN",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79862418,
+    "Apellidos y Nombres": "CASHPA GUERRERO, ANGEL� DAYANA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79857824,
+    "Apellidos y Nombres": "CASTILLO MINAYA, ALVARO VALENTINO",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79822239,
+    "Apellidos y Nombres": "COMESA�A MENDEZ, NOLAN FEDRICK",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79916863,
+    "Apellidos y Nombres": "GARCIA ALEGRE, LUZ ESTRELLA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90102235,
+    "Apellidos y Nombres": "GUTIERREZ SANCHEZ, DAYRON DANIEL",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79846116,
+    "Apellidos y Nombres": "LEON ZELAYA, MAR�A FERNANDA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90074046,
+    "Apellidos y Nombres": "LINDO ALBA, KEYSI LUANA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90100332,
+    "Apellidos y Nombres": "LOPEZ RAMIREZ, MARCELO ABDIEL",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79985858,
+    "Apellidos y Nombres": "MILLA JIMENEZ, LUCAS SANTY",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79945343,
+    "Apellidos y Nombres": "MILLA RODRIGUEZ, MAGDIEL M�AMAR",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79736113,
+    "Apellidos y Nombres": "MODESTO ARROS, ALESSIA ALEJANDRA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90043394,
+    "Apellidos y Nombres": "MORI ZAMBRANO, HEIDY MARYE",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 81726631,
+    "Apellidos y Nombres": "OCHOA VARGAS, HANNA CRISTINA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90040066,
+    "Apellidos y Nombres": "PALMADERA CRISOLO, HELEN CAMILA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79770562,
+    "Apellidos y Nombres": "RAMOS ORO, WALTER JEREMY",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79766798,
+    "Apellidos y Nombres": "RODRIGUEZ TORRES, DALESHCA DEL ROSARIO",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90074073,
+    "Apellidos y Nombres": "ROMERO SANDONAS, THIAGO SEBASTIAN",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 90102255,
+    "Apellidos y Nombres": "SALAS CADILLO, MARIA VICTORIA",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79786779,
+    "Apellidos y Nombres": "SANCHEZ CULLCUSH, DAYRON DERECK SMITH",
+    "Grado": "TERCERO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 79826559,
+    "Apellidos y Nombres": "ALFARO ALVARADO, LEONARDO FRANCO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90131076,
+    "Apellidos y Nombres": "ARROZ DIAZ, DERECK AAR�N CALETH",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79131438,
+    "Apellidos y Nombres": "ARTEAGA HERRERA, PRINCESA SOLEDAD",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79939006,
+    "Apellidos y Nombres": "BUSTOS ARELLAN, ZOE KHALESSI",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79690581,
+    "Apellidos y Nombres": "CASTILLEJO RUIZ, NEYMAR DAVID",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79870295,
+    "Apellidos y Nombres": "CORAQUILLO TARAZONA, OSCAR THIAGO RODRIGO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90170324,
+    "Apellidos y Nombres": "CRISOLO LABORIO, JACK OSBER",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79941384,
+    "Apellidos y Nombres": "CRISPIN DIEGO, MILAN GAEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79880150,
+    "Apellidos y Nombres": "ESCAMILO VALDEZ, PRINCIPE OFIR",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90999933,
+    "Apellidos y Nombres": "ESPINOZA CARBAJAL, LUIS ANGEL GAEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90035201,
+    "Apellidos y Nombres": "FERNANDEZ ARGUELLES, JOSEPH NILTON",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79686457,
+    "Apellidos y Nombres": "GONZALES BARAHONA, KHIARA NICOLE",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90078726,
+    "Apellidos y Nombres": "HERRERA NU�EZ, ALDAIR DILAN",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90098997,
+    "Apellidos y Nombres": "HERRERA VEGA, SELIM SAMUEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79819973,
+    "Apellidos y Nombres": "LUNAREJO POLO, MIA LUCERO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79930484,
+    "Apellidos y Nombres": "MU�OZ SHIGUAY, RENE MARCHELO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79874835,
+    "Apellidos y Nombres": "NEPONOCENO BAZAN, LUIS ADRIANO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79880462,
+    "Apellidos y Nombres": "RAMIREZ ARROSTICO, YORDY GABRIEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79099391,
+    "Apellidos y Nombres": "RAMOS BLANQUILLO, DENNYS LEONEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79909164,
+    "Apellidos y Nombres": "RAMOS OCA�A, ANTONY LIAM",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90046353,
+    "Apellidos y Nombres": "RIVERA LAZARTE, LUANA BEL�N",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79722028,
+    "Apellidos y Nombres": "RODRIGUEZ AGREDA, YEIKO DABINZY",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90008803,
+    "Apellidos y Nombres": "RUIZ BARAHONA, ALESSIA BRIYIT",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90005003,
+    "Apellidos y Nombres": "RUMUALDO CORAJE, OLIVER DIHAGO",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79973927,
+    "Apellidos y Nombres": "SALAS TABOADA, LIYAN KALETH ENRIQUE",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90047331,
+    "Apellidos y Nombres": "SANCHEZ URQUIAGA, GEORGE CRISTOFER",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79731111,
+    "Apellidos y Nombres": "TAMARIZ DE LA CRUZ, VALERIA BELEN",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79894956,
+    "Apellidos y Nombres": "ULLOA MILLA, JHERSON GAEL",
+    "Grado": "TERCERO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79623667,
+    "Apellidos y Nombres": "AQUINO DIESTRA, FABIANO FABRIZIO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79851637,
+    "Apellidos y Nombres": "CARMEN PALMADERA, ALEXANDER DANIEL",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79964852,
+    "Apellidos y Nombres": "CASHPA QUIROZ, JAZURY KORINA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79909024,
+    "Apellidos y Nombres": "ESPINOZA ESCALANTE, JAFET ISRAEL",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79893834,
+    "Apellidos y Nombres": "GUERRERO SANDONAS, YESSIRA NAYELI",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90024823,
+    "Apellidos y Nombres": "HIDALGO ORTIZ, HANZELL EMIR EVARISTO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90016917,
+    "Apellidos y Nombres": "LUNA LOLOY, JULIA DEBORA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79918021,
+    "Apellidos y Nombres": "ORTIZ ULLOA, NAARA MICAL",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79805059,
+    "Apellidos y Nombres": "PALMA PE�A, JHOAN EDWIN",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79788701,
+    "Apellidos y Nombres": "QUISPE GARCIA, JUAN DIEGO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79881453,
+    "Apellidos y Nombres": "RAMIREZ GUERRERO, KIHARA ESMERALDA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79728467,
+    "Apellidos y Nombres": "REGALADO RODRIGUEZ, KEREN IVANNA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79681776,
+    "Apellidos y Nombres": "RIOFRIO ROQUE, GERSON ALDAIR",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79848499,
+    "Apellidos y Nombres": "RIVERA JULCA, NEYMAR RODOLFO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79640782,
+    "Apellidos y Nombres": "ROBLES MENDEZ, DULCE ALESSANDRA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79931336,
+    "Apellidos y Nombres": "RODRIGUEZ OLIVERA, DYLAN SMITH",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79653743,
+    "Apellidos y Nombres": "RODRIGUEZ ROBLES, EDWARD GONZALO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90011578,
+    "Apellidos y Nombres": "ROJO BARAHONA, KALESI ALEXANDRA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79655198,
+    "Apellidos y Nombres": "ROQUE CASHPA, SARAI YARITZA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79685932,
+    "Apellidos y Nombres": "SAENZ DUE�AS, PIERO ALEXANDER",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79639355,
+    "Apellidos y Nombres": "SALAS PEREZ, JEFERSON SEGUNDO",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90121728,
+    "Apellidos y Nombres": "TAMARIZ FLORES, ASHLEY MICHELA",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79767104,
+    "Apellidos y Nombres": "TOLENTINO MORALES, GHAEL ALEJANDRO GUZMAN",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79766395,
+    "Apellidos y Nombres": "ULLOA BALDEZ, JUAN DANIEL",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90149983,
+    "Apellidos y Nombres": "VALDEZ HUERTA, DONNY TAY",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 90110445,
+    "Apellidos y Nombres": "VILCARINO HUAYPAHUAQUE, DYLAND JHONATAN",
+    "Grado": "TERCERO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 79470328,
+    "Apellidos y Nombres": "ADRIAN ROSAS, VIVIANNA KRISSTEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79542071,
+    "Apellidos y Nombres": "ALEGRE ROBLES, ABDAIL ABILSON",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79114384,
+    "Apellidos y Nombres": "CASHPA GUERRERO, ILIAN SAORI",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79531269,
+    "Apellidos y Nombres": "CASTRO CUBA VALVERDE, HENRY RODRIGO",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79487177,
+    "Apellidos y Nombres": "CHAUCA NEPONOCENO, EOWIN DEL PIERO",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79260697,
+    "Apellidos y Nombres": "CHUIZ BLANQUILLO, ALESKA KAHORI",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79451160,
+    "Apellidos y Nombres": "CIRIACO MORENO, KIARA YAMILA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79193835,
+    "Apellidos y Nombres": "GONZALES AMPARADO, AINARA VALENTINA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79126376,
+    "Apellidos y Nombres": "GRANADOS ZAMBRANO, FABIANO ALEXIS",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79533793,
+    "Apellidos y Nombres": "HERRERA BARAHONA, BRYAN LEONEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79390557,
+    "Apellidos y Nombres": "JAIME PASION, BERENICE GABRIELA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79235087,
+    "Apellidos y Nombres": "LA TORRE LOPEZ, IKER ALEXANDER",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79461052,
+    "Apellidos y Nombres": "LAGUNA VASQUEZ, MARCO ANTONIO",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79460988,
+    "Apellidos y Nombres": "LAGUNA VASQUEZ, MARCO RAFAEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79547660,
+    "Apellidos y Nombres": "LUNA CARRASCO, JULIETA VALENTINA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79417005,
+    "Apellidos y Nombres": "MENDOZA OBREGON, DALESHCA SIOMY",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79282981,
+    "Apellidos y Nombres": "MERIZ INUACARI, IKER GAEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79181226,
+    "Apellidos y Nombres": "MILLA BARAHONA, JHEREMY FABRIZIO",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79394936,
+    "Apellidos y Nombres": "MILLA PEREZ, ARIANA YESSIBEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79420563,
+    "Apellidos y Nombres": "MURILLO MURGA, FRANK KEYLER CALEB",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79461668,
+    "Apellidos y Nombres": "NOVOA GRANADOS, ANGIE VIRGINIA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79304631,
+    "Apellidos y Nombres": "OSORIO BUSTOS, LOHAM ARCANGEL",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 23036112100010,
+    "Apellidos y Nombres": "PEREZ CORDOVA, YULIANNY ALEJANDRA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79134280,
+    "Apellidos y Nombres": "RIOS PE�A, REICHEL GABRIELA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79355696,
+    "Apellidos y Nombres": "RIVERA SENA, YASURI AYTANA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79166543,
+    "Apellidos y Nombres": "SAAVEDRA BORJA, LIAM ADRIANO",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79353500,
+    "Apellidos y Nombres": "SANCHEZ LAVERIANO, LUANA FRANCESCA",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79280849,
+    "Apellidos y Nombres": "SEGURA PE�A, EDUARDO DAVID ABRAN",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79378511,
+    "Apellidos y Nombres": "VALVERDE SALAS, NATALIA THAY",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79477949,
+    "Apellidos y Nombres": "VILLANUEVA DURAND, KALESSI LEANY",
+    "Grado": "CUARTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79384413,
+    "Apellidos y Nombres": "ABAD REYES, LIAM ADRIAN",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79261392,
+    "Apellidos y Nombres": "BARAHONA JARAMILLO, GERAL SNAYDER",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79387040,
+    "Apellidos y Nombres": "BENANCIO ALEGRE, VALERIE KATIUSCA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79339138,
+    "Apellidos y Nombres": "BENANCIO VILLANUEVA, ANGELINA ALEXANDRA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 90893176,
+    "Apellidos y Nombres": "BLANQUILLO CORDOVA, LUCERO VALENTINA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 78086680,
+    "Apellidos y Nombres": "BUITRON FERNANDEZ, WILIAN AGUSTIN",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79551447,
+    "Apellidos y Nombres": "CARDENAS URQUIAGA, JAYRO GAEL",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79130592,
+    "Apellidos y Nombres": "ESPINOZA HUERTA, YURI ZORAIDA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79157975,
+    "Apellidos y Nombres": "ESPINOZA PINEDO, ALONDRA ROSA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79162095,
+    "Apellidos y Nombres": "GIRALDO RIVERA, JAVIER MIHAIL",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79234205,
+    "Apellidos y Nombres": "HERRERA MU�OZ, CARLOS MIGUEL",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79208844,
+    "Apellidos y Nombres": "HUERTA ARROZ, LIAM DAYLOR",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79906004,
+    "Apellidos y Nombres": "LA TORRE CERNA, ALESSANDRO DEL PIERO",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79546049,
+    "Apellidos y Nombres": "LLANTO AREVALO, LIZANDRO EDUARDO",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79546017,
+    "Apellidos y Nombres": "MENDEZ TAMARIZ, IKER GERALD",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79386143,
+    "Apellidos y Nombres": "MU�OZ DURUAY, YAIR ALEXIS",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79428459,
+    "Apellidos y Nombres": "PUNTILLO RAMIREZ, JACKSON YONEL",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79478746,
+    "Apellidos y Nombres": "RAMIREZ ZUNIGA, MARIA FERNANDA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79341089,
+    "Apellidos y Nombres": "RAMOS ESPINOZA, NEYMAR JAMES",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79201067,
+    "Apellidos y Nombres": "RAMOS MONTOYA, PABLO RUBEN",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79179066,
+    "Apellidos y Nombres": "RODRIGUEZ RODRIGUEZ, FABIANA VERONICA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79142134,
+    "Apellidos y Nombres": "SANTOS SEMINARIO, YORDI DAYIRO",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79477841,
+    "Apellidos y Nombres": "SOTELO HUARAZ, DAYRON MARTIN",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79445645,
+    "Apellidos y Nombres": "UBALDO PASCUAL, MICAELA NATANIEL CAMILE",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79286952,
+    "Apellidos y Nombres": "VALLADARES ROMERO, HEIDY AYLIN",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79389330,
+    "Apellidos y Nombres": "VALVERDE AYALA, MELINA KORAYMA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 79407672,
+    "Apellidos y Nombres": "VEGA DAVILA, SILVIA ANTONELA",
+    "Grado": "CUARTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 78978546,
+    "Apellidos y Nombres": "ALDAVE HUALLPA, LUANA DALESKA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79193589,
+    "Apellidos y Nombres": "ALEGRE PALMADERA, YARITA CRISTINA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79045769,
+    "Apellidos y Nombres": "ALVAREZ OCA�A, ARON ELIAZAR",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79292566,
+    "Apellidos y Nombres": "ASTURAYMI PAJUELO, THIAGO SNAYDER",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79272776,
+    "Apellidos y Nombres": "ASTURAYMI SANDONAS, JHOEL NEHEMIAS",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79531551,
+    "Apellidos y Nombres": "BARRIOS RAMOS, YEISI YANDELI",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79377512,
+    "Apellidos y Nombres": "BENANCIO MORALES, DIEGO JHAMIR",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79154444,
+    "Apellidos y Nombres": "CASTA�EDA CERNA, JHORSEL KARIM",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79301799,
+    "Apellidos y Nombres": "CASTA�EDA GIRALDO, MAX VALENTINO",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 81340627,
+    "Apellidos y Nombres": "CHACHAS RAMOS, MOISES ISIDRO",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 78583259,
+    "Apellidos y Nombres": "CORPUS RAMOS, NAYSHA GENESIS YAMILET",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79451394,
+    "Apellidos y Nombres": "DUE�AS ZAMBRANO, DYLAN PATRICK",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79186597,
+    "Apellidos y Nombres": "FLORES MU�OZ, BRIANNA DACORY",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79193922,
+    "Apellidos y Nombres": "HUARCA RAMOS, ALEXIS JEANPIER",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79434693,
+    "Apellidos y Nombres": "LA TORRE CURA, THIAGO ALEXANDER",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79249143,
+    "Apellidos y Nombres": "LABORIO HERRERA, YAHAIRA SAMIRA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79398929,
+    "Apellidos y Nombres": "LUNAREJO FLORES, DIEGO ARMANDO",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79410868,
+    "Apellidos y Nombres": "MEJIA SEGURA, LUZ ANDREA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79434337,
+    "Apellidos y Nombres": "MELGAREJO ROBLES, DYLAN ALDAIR",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79531706,
+    "Apellidos y Nombres": "MENDOZA JARAMILLO, GASTON APOLO",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79485526,
+    "Apellidos y Nombres": "MILLA MELENDEZ, KAOR� VALESKA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79395534,
+    "Apellidos y Nombres": "MURGA GRANADOS, KEVIN ANTONIO",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79243689,
+    "Apellidos y Nombres": "PALMA LUNA, IVANNA RAFAELA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79017601,
+    "Apellidos y Nombres": "RAMOS CABADA, ALONDRA VALESCA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 21050794700028,
+    "Apellidos y Nombres": "RIVAS CAGUANA, RONIEL DAVID",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79191257,
+    "Apellidos y Nombres": "ROSALES LLAMA, YVANA GISEL",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79130202,
+    "Apellidos y Nombres": "ROSALES ZAVALETA, XIMENA ALEXANDRA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79373761,
+    "Apellidos y Nombres": "TOLENTINO ROSAS, ABIGAIL KEYLA",
+    "Grado": "CUARTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79092605,
+    "Apellidos y Nombres": "ABAD LEON, KARLA IRINA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79437804,
+    "Apellidos y Nombres": "ALVAREZ RAMOS, SAIRA MARIANA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79384271,
+    "Apellidos y Nombres": "ARTEAGA MILLA, EDITA LINDA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79245645,
+    "Apellidos y Nombres": "BLANQUILLO SALINAS, JOAO ANDRE",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79098192,
+    "Apellidos y Nombres": "BUSTOS HUAMAN, THIAGO ALEXIS",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79203964,
+    "Apellidos y Nombres": "CANUTO PARDO, ADALIS ASHLEY",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79525391,
+    "Apellidos y Nombres": "CASHPA ALEGRE, BRIANNA VALENTINA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79418816,
+    "Apellidos y Nombres": "CERNA POLO, AXEL DAVID",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79384478,
+    "Apellidos y Nombres": "CHAUCA FLORES, ITZEL XOANA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79340792,
+    "Apellidos y Nombres": "CISNEROS MINAYA, LIAM LUIS",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 90042794,
+    "Apellidos y Nombres": "CUARESMA AYALA, YAMIR EZEL",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79555663,
+    "Apellidos y Nombres": "FLORES ALEGRE, JHEYCO JAVIER",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79120686,
+    "Apellidos y Nombres": "GIRALDO MORALES, IRENE ALEJANDRA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79532151,
+    "Apellidos y Nombres": "GONZALES RODRIGUEZ, YASIR BENJAMIN",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79524585,
+    "Apellidos y Nombres": "GUERRERO HERRERA, BRIYITH ISABEL",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79349602,
+    "Apellidos y Nombres": "GUERRERO QUIROZ, LUCERO EMELYN",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 78855031,
+    "Apellidos y Nombres": "GUZMAN CHACHAS, REY ISAIAS",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79216159,
+    "Apellidos y Nombres": "JARAMILLO FIGUEROA, ADRIANO YULINO",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79431543,
+    "Apellidos y Nombres": "LOPEZ CHAUCA, KENZHU GAHELL",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79227743,
+    "Apellidos y Nombres": "LOPEZ RIVERA, ARIANA BRUNELLA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79489535,
+    "Apellidos y Nombres": "MELGAREJO RAMOS, OMER EMIR",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79548050,
+    "Apellidos y Nombres": "MORE PRINCIPE, JHOEL ADRIAN",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79356509,
+    "Apellidos y Nombres": "MU�OZ CORREA, SLINDER THIAGO",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79336204,
+    "Apellidos y Nombres": "RAMOS DOROTEO, MAGALY MARYOLET",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79264697,
+    "Apellidos y Nombres": "RODRIGUEZ FLORES, JIMENA ESMERALDA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79280504,
+    "Apellidos y Nombres": "ROMERO CHAVEZ, TRISTAN ANTONIO",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79327334,
+    "Apellidos y Nombres": "RONDON FLORES, LEONEL MESSI",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79449923,
+    "Apellidos y Nombres": "ROSAS PALMA, MARIA JULIA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79099348,
+    "Apellidos y Nombres": "VEGA TEMPLE, ANGEL BENJAMIN",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 79427902,
+    "Apellidos y Nombres": "VILLALOBOS DURAND, ARIANA BRITZAIDA",
+    "Grado": "CUARTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 78812055,
+    "Apellidos y Nombres": "ALVARADO DE LA CRUZ, ANGELA LUCERO",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78960855,
+    "Apellidos y Nombres": "ANGELES SAEZ, KARLA SHIRELL",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78765988,
+    "Apellidos y Nombres": "ANGELES SENOSAIN, THIAGO SALVADOR JUNIOR",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78747328,
+    "Apellidos y Nombres": "AREVALO SOTELO, FAVIO NICOLA",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78815680,
+    "Apellidos y Nombres": "ARIAS GUERRERO, NEYTAN ULISES",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79030180,
+    "Apellidos y Nombres": "BONILLA RODRIGUEZ, ANTHUANETTE GIORGETE",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79082528,
+    "Apellidos y Nombres": "CANUTO GAITAN, BRIANA ANYELI",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78957378,
+    "Apellidos y Nombres": "CERIN BLANQUILLO, KATHERINE GEORGETTE",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 78721506,
+    "Apellidos y Nombres": "CHUICA RAMOS, SEBASTIAN LUIS",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78535267,
+    "Apellidos y Nombres": "CIRIACO LLAMA, JUAN JOSE",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79049428,
+    "Apellidos y Nombres": "CORDOVA GONZALES, GAHEL RA�L",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78792421,
+    "Apellidos y Nombres": "CURA ALVAN, JOHAN MARTIN",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79810910,
+    "Apellidos y Nombres": "DEL RIO BALDERA, MARICEL SOLANSH",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 81625496,
+    "Apellidos y Nombres": "GARCIA GASTELUMENDI, ALEXANDRA MIYARAI",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 78995977,
+    "Apellidos y Nombres": "HUERTA PALMA, XIMENA STEPHANI",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78831608,
+    "Apellidos y Nombres": "LABORIO REDUCIENDO, ESNAIDER GELER",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78704267,
+    "Apellidos y Nombres": "MORI RUIZ, LIAM LEONEL",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 81622549,
+    "Apellidos y Nombres": "PALACIOS MARTINEZ, DYLAN EFRAIN",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78176477,
+    "Apellidos y Nombres": "POLO LLAMA, THIAGO NEYMAR",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78627064,
+    "Apellidos y Nombres": "REYES RAMOS, JHAIR RICARDO",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78893899,
+    "Apellidos y Nombres": "ROJO GRANADOS, ANTONY SANTIAGO",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78639189,
+    "Apellidos y Nombres": "SAENZ PALOMINO, MILEY DEL ROSARIO",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79085846,
+    "Apellidos y Nombres": "SANCHEZ ARELLAN, ANNIA KRISTELL",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78762737,
+    "Apellidos y Nombres": "TORRES SHIGUAY, VASCO NEILS",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 20031149800018,
+    "Apellidos y Nombres": "TOVAR VASQUEZ, NATHALY MISHELL",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78826002,
+    "Apellidos y Nombres": "VASQUEZ ROSALES, PEDRO PATRICK",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78249787,
+    "Apellidos y Nombres": "VIDAL BLANQUILLO, MILAGRO VANESSA",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78701478,
+    "Apellidos y Nombres": "VILLANUEVA CURA, LUAN DEREK",
+    "Grado": "QUINTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79021583,
+    "Apellidos y Nombres": "AGREDA RUIZ, ELIANA JANELH�",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78912410,
+    "Apellidos y Nombres": "AGUILAR ROQUE, YULIANS ZULAY",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 80823287,
+    "Apellidos y Nombres": "BARRIOS RAMOS, YARITHZA IVETH",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79017319,
+    "Apellidos y Nombres": "BUSTOS CASTILLO, ADRIANO JAIR",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79030705,
+    "Apellidos y Nombres": "CARHUAYANO SOLANO, SAID ALAIN",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78607063,
+    "Apellidos y Nombres": "CASHPA RAMIREZ, THIAGO ALESSANDRO",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78881975,
+    "Apellidos y Nombres": "CIPIRAN LOPEZ, JHADILSON AARON",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78898903,
+    "Apellidos y Nombres": "CIRIACO ALVA, NEYMAR LEONEL",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78566039,
+    "Apellidos y Nombres": "CRISPIN RAMOS, BELINDA NICKOL",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78899494,
+    "Apellidos y Nombres": "DURAND BLANQUILLO, AMIR CELESTINO",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78732183,
+    "Apellidos y Nombres": "IMAN ZAMBRANO, L�AM THIAGO",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78728943,
+    "Apellidos y Nombres": "LIMAS MARQUEZ, YARITZA MILETH",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78732842,
+    "Apellidos y Nombres": "LUNA RAMOS, JEANPOOL SMITH",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78649598,
+    "Apellidos y Nombres": "MANYARI ALEGRE, VALERIA LUCIA",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78927114,
+    "Apellidos y Nombres": "MENDOZA BUSTOS, ESTEBAN ANDREW",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 79025382,
+    "Apellidos y Nombres": "MILLA GIRALDO, SAORI DANAISIS",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78734002,
+    "Apellidos y Nombres": "PAJUELO MORENO, DILAN JHAMIR",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78564837,
+    "Apellidos y Nombres": "PAULINO CASTILLO, ROSANGELA DRAYANI",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78672414,
+    "Apellidos y Nombres": "QUIROZ RAMIREZ, KENYI NEYMAR",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78740817,
+    "Apellidos y Nombres": "RUIZ BARAHONA, ESMERALDA DARLYN",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78712592,
+    "Apellidos y Nombres": "SALON RAMIREZ, JORDAN ADRIEL",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78676109,
+    "Apellidos y Nombres": "SHIGUAY ROBLES, DAVID LUIS",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78684353,
+    "Apellidos y Nombres": "TOLENTINO DURAN, VEXCI MURIEL",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78993272,
+    "Apellidos y Nombres": "TORRES PISCO, BRISA ADRIANA",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 80823280,
+    "Apellidos y Nombres": "URQUIAGA DE LA CRUZ, GAEL MANUEL",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78675418,
+    "Apellidos y Nombres": "YAMUNAQUE MILLA, JHAMILETH MARILIZ",
+    "Grado": "QUINTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78791380,
+    "Apellidos y Nombres": "ALTAMIRANO CARRASCO, FLOR DEL ROSARIO",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78755513,
+    "Apellidos y Nombres": "ALVAREZ CASTA�EDA, CLAUDIA ARACELI",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 79045047,
+    "Apellidos y Nombres": "ARTEAGA CHAUCA, ANDR� FABRIZIO",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78877908,
+    "Apellidos y Nombres": "CANUTO HUERTA, FRANK ANGELO",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78628500,
+    "Apellidos y Nombres": "CASTA�EDA GIRALDO, LUANA ROUHS",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78647352,
+    "Apellidos y Nombres": "CHAUCA MORI, BRIYIT KAORI",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 81442119,
+    "Apellidos y Nombres": "CHAUCA ROBLES, JOSEPH NICOLAS",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78997144,
+    "Apellidos y Nombres": "DIAZ VEGA, JAZMIN ESMERALDA",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78937052,
+    "Apellidos y Nombres": "ESCOBAR ANGELES, MILAGROS ESTRELLA",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78764903,
+    "Apellidos y Nombres": "ESPINOZA PE�A, LEONARDO MOISES",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78713833,
+    "Apellidos y Nombres": "ESPIRITU CASTILLEJO, MELISA MILETT",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78663461,
+    "Apellidos y Nombres": "HERRERA MENDOZA, BREIXO KRISTOFF",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000009"
+  },
+  {
+    "DNI": 78873480,
+    "Apellidos y Nombres": "HUAMAN CAHUAZA, PIERO ALEXIS",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78569618,
+    "Apellidos y Nombres": "HUAMAN ULLOA, XIOMARA BRISET",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78474151,
+    "Apellidos y Nombres": "HUERTA BEDON, ALEXANDER DIEGO",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 80823289,
+    "Apellidos y Nombres": "HUERTA SOTELO, THIAGO FABRICIO",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78945730,
+    "Apellidos y Nombres": "LABORIO CHAVEZ, YOSTIN FREDDY",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78779533,
+    "Apellidos y Nombres": "LAVERIANO AGUILAR, MAGGIE ANAHIS",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78769013,
+    "Apellidos y Nombres": "LOPEZ RAMIREZ, LENIN JESUS",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78830722,
+    "Apellidos y Nombres": "MILLA CARRASCO, XIMENA ASHAY",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78915918,
+    "Apellidos y Nombres": "MILLA CRUZ, ALEX SNEIDER",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78645345,
+    "Apellidos y Nombres": "MILLA MELENDEZ, DYLAN EL�",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78743901,
+    "Apellidos y Nombres": "NAUPA CARBAJAL, ANDREA ASHLY",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78677873,
+    "Apellidos y Nombres": "OCHOA LAVERIANO, JHON ARTHUR JHAMIR",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 79026706,
+    "Apellidos y Nombres": "PONTE LABORIO, LIAM JEREMI",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78821023,
+    "Apellidos y Nombres": "PUMARICRA TAMARIZ, ANDREA NICOLLE",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78899421,
+    "Apellidos y Nombres": "RAMOS CHAVEZ, CHRIS NICOL",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78489566,
+    "Apellidos y Nombres": "TORRES BALTODANO, CARLOS MANUEL",
+    "Grado": "QUINTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78874715,
+    "Apellidos y Nombres": "AGUILAR RODRIGUEZ, NOAH",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78772733,
+    "Apellidos y Nombres": "ALVARADO HEYGGER, ADRIAN AUBER",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 79036869,
+    "Apellidos y Nombres": "ALVAREZ TORRES, LUZ ESTRELLA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78728088,
+    "Apellidos y Nombres": "AUCCAHUALLPA CASTILLO, ALESSANDRO ADRIANO",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78852093,
+    "Apellidos y Nombres": "CARRASCO MENDEZ, DIEGO ARMANDO",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78679576,
+    "Apellidos y Nombres": "CHAVEZ CARRASCO, GUADALUPE VANIA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78926831,
+    "Apellidos y Nombres": "DIONICIO CERNA, DYLAN DOMINIC",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78878068,
+    "Apellidos y Nombres": "DUE�AS MERIZ, ANGELI AZUMI",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78573235,
+    "Apellidos y Nombres": "HUARCA TARAZONA, BRIANA ASHLEY",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78871775,
+    "Apellidos y Nombres": "HUERTA HERRERA, YARETZY LIZETH",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78798235,
+    "Apellidos y Nombres": "JARAMILLO LLAMA, LEONEL AXEL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78682420,
+    "Apellidos y Nombres": "LA TORRE CURA, MARYORIT NIKOL LUANNA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 19141774000218,
+    "Apellidos y Nombres": "LAYA LUNA, LUIS ALEJANDRO",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78763737,
+    "Apellidos y Nombres": "LLANTO HUAMAN, JOSU� DANIEL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78873581,
+    "Apellidos y Nombres": "LUNA LOLOY, JOSU� RAM�N NATANAEL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78680710,
+    "Apellidos y Nombres": "LUNA MENDEZ, KRISTEL LUANNA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78676996,
+    "Apellidos y Nombres": "MILLA ESPINOZA, MAX ANGEL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78539561,
+    "Apellidos y Nombres": "MORALES RAMOS, MARIA ALEJANDRA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 79051082,
+    "Apellidos y Nombres": "PALMA ACENCIO, PALOMA JONSU",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78941199,
+    "Apellidos y Nombres": "RAMOS SERNAQUE, ANTONELLA FRANCHESCA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78975297,
+    "Apellidos y Nombres": "REYNA MORENO, PATRICK STEVEN",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78572671,
+    "Apellidos y Nombres": "ROBLES CRISOLO, ALEXIS ADRIANO",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78588499,
+    "Apellidos y Nombres": "ROBLES PALMA, DAVIS JULINHO",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 79060237,
+    "Apellidos y Nombres": "RODRIGUEZ VEGA, XIMENA VALERIA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78985069,
+    "Apellidos y Nombres": "ROJAS ROSAS, JAIRA SHIREL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78888914,
+    "Apellidos y Nombres": "ROSALES QUIROZ, YUAVI EYAL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78660227,
+    "Apellidos y Nombres": "TORRES RAMOS, LIAM ABDIEL",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 90201595,
+    "Apellidos y Nombres": "VERAMENDI LOPEZ, MELANY JANINA",
+    "Grado": "QUINTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000010"
+  },
+  {
+    "DNI": 78513989,
+    "Apellidos y Nombres": "ALEGRE ROBLES, KIARA JHAHELA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78465987,
+    "Apellidos y Nombres": "ALVA SOSA, ANTHONY FERNANDO",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244769,
+    "Apellidos y Nombres": "ASCENCIO CANUTO, FORLAN MAUSER JOHSON",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244789,
+    "Apellidos y Nombres": "BARAHONA MONTES, ANDRE ADRIANO",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244799,
+    "Apellidos y Nombres": "CUMPALLI CANUTO, DAYANA CELESTE",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78504335,
+    "Apellidos y Nombres": "DAVILA LLAMA, CLAUDIA ANELI",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 78402023,
+    "Apellidos y Nombres": "ESCALANTE MILLA, YURI ELIZABETH",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78408349,
+    "Apellidos y Nombres": "GUERRERO PALMA, SLOAM MACDONALD",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81572559,
+    "Apellidos y Nombres": "LOPEZ CANUTO, GEORGE LIAM",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 78543303,
+    "Apellidos y Nombres": "MARINO CHAUCA, SAHORI SHAMIRA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78482069,
+    "Apellidos y Nombres": "MEZA APOLONI, ANTONELLA YAMILETH",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78411188,
+    "Apellidos y Nombres": "MINAYA QUIJANDRIA, JAHEMY ALEJANDRA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78417312,
+    "Apellidos y Nombres": "MU�OZ DURUAY, YEIVY ALDAI",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244788,
+    "Apellidos y Nombres": "OLIVERA CASTILLEJO, SAMUEL DAVID",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81572459,
+    "Apellidos y Nombres": "OSORIO PALMA, EDRIAN AYEL MATHIAS",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78434563,
+    "Apellidos y Nombres": "PAJUELO VERGARA, EDUARD SMITH",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78245782,
+    "Apellidos y Nombres": "PINEDO CORPUS, SANDRA MILETH ALONDRA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78186568,
+    "Apellidos y Nombres": "PRAVIA REYNA, YARITZA LIZETH",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244795,
+    "Apellidos y Nombres": "RAMIREZ LLANTO, ALESSANDRA VANESSA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 81244796,
+    "Apellidos y Nombres": "RAMIREZ LLANTO, ALESSANDRO DIONEL",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000001"
+  },
+  {
+    "DNI": 78225813,
+    "Apellidos y Nombres": "RAMOS MILLA, YEYMI LUZ DARI",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78412269,
+    "Apellidos y Nombres": "RODRIGUEZ ROBLES, HELEN SAYURI",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78209814,
+    "Apellidos y Nombres": "ROJO BARAHONA, JHOSMELL EDUARDO",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 81190982,
+    "Apellidos y Nombres": "RONDON ARRUSTICO, ANAMILLE VANESSA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78246094,
+    "Apellidos y Nombres": "SANDOVAL PEREZ, JESSICA JHAMILE",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78356823,
+    "Apellidos y Nombres": "VEGA DAVILA, ALONDRA LUCIA",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78507343,
+    "Apellidos y Nombres": "ZAPATA PAJUELO, IAN FERNANDO",
+    "Grado": "SEXTO",
+    "Seccion": "A",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78322488,
+    "Apellidos y Nombres": "ALEGRE LINO, JHAIRO JOSUE",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81039357,
+    "Apellidos y Nombres": "BURGOS RODRIGUEZ, MAYKER YARETH",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78534396,
+    "Apellidos y Nombres": "CALIXTO GRANADOS, ANAHI CESIA",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78172712,
+    "Apellidos y Nombres": "CAMINO SOTELO, SEBASTIAN MIGUEL",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78101820,
+    "Apellidos y Nombres": "CHECALLA ALATA, ARON AXEL",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244782,
+    "Apellidos y Nombres": "DUE�AS GUERRERO, VANIA DAYANE",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78482320,
+    "Apellidos y Nombres": "ESPINOZA ESCALANTE, FREIDIRECK SALOM�N",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244779,
+    "Apellidos y Nombres": "FLORES CABELLO, ESTEFANY BRIGGITH",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78195435,
+    "Apellidos y Nombres": "GUABLOCHE OSORIO, PEDRO SEGUNDO RAFAEL",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78232693,
+    "Apellidos y Nombres": "GUERRERO LOPEZ, HAZIEL HASSAIN",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78176159,
+    "Apellidos y Nombres": "HUAMAN DUE�AS, MAITE MARIPAZ",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 81133897,
+    "Apellidos y Nombres": "LAVERIANO AGUILAR, SAMI LIZBETH",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78861643,
+    "Apellidos y Nombres": "LAVERIANO RAMIREZ, RUTH AKEMY",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81541237,
+    "Apellidos y Nombres": "LAZARO CASHPA, YSABELLA D'FATIMA",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81244801,
+    "Apellidos y Nombres": "LLANTO ESPINOZA, DAYRON YOSHIRO",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78416808,
+    "Apellidos y Nombres": "MILLA AREVALO, JUAN LUIS ELIEL",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78314399,
+    "Apellidos y Nombres": "MIRANDA FLORES, THIAGO ALESSANDRO",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78293852,
+    "Apellidos y Nombres": "MORALES DE LA CRUZ, ALEXANDER JUNIOR",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78309159,
+    "Apellidos y Nombres": "PALMA ARROS, YAMILA LUANA",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78277357,
+    "Apellidos y Nombres": "POLO MENDOZA, JEFERSON FREDDY",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78209860,
+    "Apellidos y Nombres": "REAL RAMOS, MIRANDA NAHOMY",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78070255,
+    "Apellidos y Nombres": "REYES CRISOLO, GAEL LISANDRO",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 78170899,
+    "Apellidos y Nombres": "RIVERA BENANCIO, LEYSI SAYURI",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 78259261,
+    "Apellidos y Nombres": "RODRIGUEZ RIVERA, AINARA BELEN",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000003"
+  },
+  {
+    "DNI": 81191217,
+    "Apellidos y Nombres": "SANCHEZ URQUIAGA, ETHAN FRED",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000002"
+  },
+  {
+    "DNI": 78353552,
+    "Apellidos y Nombres": "SENA RAMOS, YARISA FABIOLA",
+    "Grado": "SEXTO",
+    "Seccion": "B",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000011"
+  },
+  {
+    "DNI": 81541325,
+    "Apellidos y Nombres": "ALFARO ALVARADO, EDUARDO JOSU�",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78431584,
+    "Apellidos y Nombres": "ALVAREZ SOLIS, MERCEDES LUCIANA BRYANNA",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78170548,
+    "Apellidos y Nombres": "ANGELES GUERRERO, ALEX SNAYDER",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78339229,
+    "Apellidos y Nombres": "ANGELES HERRERA, ANGHELA ARIANA",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78217714,
+    "Apellidos y Nombres": "BONILLA HINSBI, JUAN BRUNO",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78502579,
+    "Apellidos y Nombres": "CARRASCO DURAND, LUIS ROMULO",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81244787,
+    "Apellidos y Nombres": "CHAUCA RIOS, RUTH SHANTALL",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 78182435,
+    "Apellidos y Nombres": "COMESA�A MENDEZ, LIONEL ARTURO",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78221803,
+    "Apellidos y Nombres": "CUBAS VALENZUELA, FERNANDO XAVIER",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78190673,
+    "Apellidos y Nombres": "DELGADO RODRIGUEZ, AYBER SMITH",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78371378,
+    "Apellidos y Nombres": "HERRERA CASTILLO, LUIS ANGEL",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81572512,
+    "Apellidos y Nombres": "LLANTO GRANADOS, LIAN RICHARD",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78467753,
+    "Apellidos y Nombres": "LUNA ROSAS, MILLER ROBERTO",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78179740,
+    "Apellidos y Nombres": "MENDEZ MINAYA, MARGOTH ELIZABETH",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81541323,
+    "Apellidos y Nombres": "MILLA ARROSTICO, FABRIZIO DANLEE",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78308252,
+    "Apellidos y Nombres": "MILLA RODRIGUEZ, GEHIELI TAHILLIM",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78161236,
+    "Apellidos y Nombres": "MU�OZ SHIGUAY, ADRIANO RODRIGO",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81244798,
+    "Apellidos y Nombres": "NU�EZ SATALAYA, ANGIE MARYORITH",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 78079000,
+    "Apellidos y Nombres": "OBREGON QUIROZ, DAVID ISAIAS",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78360196,
+    "Apellidos y Nombres": "PONTE RODRIGUEZ, BENJAMIN ISRAEL",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78401543,
+    "Apellidos y Nombres": "RODRIGUEZ VILLEGAS, MIA PAOLA",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 78209860,
+    "Apellidos y Nombres": "REAL RAMOS, MIRANDA NAHOMY",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81244794,
+    "Apellidos y Nombres": "RUIZ GAMBINI, LUCIANA ANTONELLA",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000004"
+  },
+  {
+    "DNI": 81541187,
+    "Apellidos y Nombres": "SARMIENTO VILLON, LUHANA ROSA MAYTE",
+    "Grado": "SEXTO",
+    "Seccion": "C",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 78179673,
+    "Apellidos y Nombres": "ALTAMIRANO HUAMAN, RUTH MARYLUZ",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78215504,
+    "Apellidos y Nombres": "ARTEAGA CHAUCA, FRANCHESCO RICARDO",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78324256,
+    "Apellidos y Nombres": "ARTEAGA ESPINOZA, JUAN THIAGO",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000008"
+  },
+  {
+    "DNI": 81244790,
+    "Apellidos y Nombres": "ARTEAGA MILLA, JHORDIN ALEJANDRO",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78334149,
+    "Apellidos y Nombres": "BENANCIO ALEGRE, HERBERT ARTUR",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 78924985,
+    "Apellidos y Nombres": "CARRANZA ZAPATA, STEFANO LEONEL",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78182337,
+    "Apellidos y Nombres": "CASHPA FLORES, SAMANTHA CRISTEL",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78513583,
+    "Apellidos y Nombres": "CRISOLO MILLA, JOEL ADEMIR",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78387816,
+    "Apellidos y Nombres": "CUEVA VILCARINO, LUCIANA CELIN",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000005"
+  },
+  {
+    "DNI": 78318050,
+    "Apellidos y Nombres": "FLORES MU�OZ, BRAYSON KENNETH",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 78318507,
+    "Apellidos y Nombres": "FLORES PAREDES, ANTONIO GOTZE",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000006"
+  },
+  {
+    "DNI": 78541842,
+    "Apellidos y Nombres": "GAMEZ CRIBILLERO, J�RICO NEYMAR",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 62919971,
+    "Apellidos y Nombres": "GUERRERO SANDONAS, MILAGROS EVELYN",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78302533,
+    "Apellidos y Nombres": "LLANTO CIRIACO, JHULINHO SNEJDER",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78442682,
+    "Apellidos y Nombres": "LOPEZ ANGELES, MIGUEL FABRICIO",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78243459,
+    "Apellidos y Nombres": "LOPEZ LLAMOCA, JENNIFER CRISTINA",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78346024,
+    "Apellidos y Nombres": "LUNA JARAMILLO, YEIMI ESTEFANNI",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78455275,
+    "Apellidos y Nombres": "LUNA SALINAS, ALEXANDRA IMELDA",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 62919859,
+    "Apellidos y Nombres": "PALMADERA SANDONAS, JEREMIAS JOEL",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78194276,
+    "Apellidos y Nombres": "REYES LLANTO, ADRIANA GIANELA",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 81133914,
+    "Apellidos y Nombres": "REYES MELGAREJO, YUSARA ANGELI",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 78328749,
+    "Apellidos y Nombres": "REYES MU�OZ, LUIS MIGUEL",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 63159731,
+    "Apellidos y Nombres": "RIQUEROZ GUERRERO, DARLIN BELINDA",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000007"
+  },
+  {
+    "DNI": 78363684,
+    "Apellidos y Nombres": "ROBLES MENDEZ, DEREK YAEL",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81244774,
+    "Apellidos y Nombres": "RODRIGUEZ RAMOS, AARON ALEXANDER",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 78349889,
+    "Apellidos y Nombres": "RODRIGUEZ REYES, SOFIA JOLIE",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  },
+  {
+    "DNI": 81541222,
+    "Apellidos y Nombres": "RUMUALDO CORAJE, SHUANET YAZUMI",
+    "Grado": "SEXTO",
+    "Seccion": "D",
+    "Nivel": "Primaria",
+    "Mesa": "MESA 000012"
+  }
+  // ... agrega todos los demás objetos aquí
+];
+
+const dniInput = document.getElementById("dni");
+const resultadoDiv = document.getElementById("resultado");
+
+// Buscar y mostrar datos automáticamente al escribir
+dniInput.addEventListener("input", () => {
+    const dniValor = dniInput.value.trim();
+    if(dniValor === "") { resultadoDiv.innerHTML = ""; return; }
+    if(!/^\d+$/.test(dniValor)) { resultadoDiv.innerHTML = '<span class="invalido">DNI inválido</span>'; return; }
+
+    const persona = personas.find(p => String(p.DNI) === dniValor);
+
+    if(persona) {
+        resultadoDiv.innerHTML = `
+            <strong>DNI:</strong> ${persona.DNI} <br>
+            <strong>Apellidos y Nombres:</strong> ${persona["Apellidos y Nombres"]} <br>
+            <strong>Grado:</strong> ${persona.Grado} <br>
+            <strong>Seccion:</strong> ${persona.Seccion} <br>
+            <strong>Nivel:</strong> ${persona.Nivel} <br>
+            <strong>Mesa:</strong> ${persona.Mesa}
+        `;
+    } else {
+        resultadoDiv.innerHTML = '<span class="invalido">DNI no encontrado</span>';
+    }
+});
+</script>
+
+</body>
+</html>
